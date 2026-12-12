@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodia — hosted Kubernetes control planes</title>
+<meta name="description" content="Lodia runs every cluster's Kubernetes control plane as pods on one management cluster. Nodes join from anywhere with kubeadm. Minor upgrades are rehearsed first, and a lost link evicts nothing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lodia — hosted Kubernetes control planes">
+<meta property="og:description" content="Each cluster's control plane as pods on one management cluster, with an etcd of its own; nodes anywhere join with kubeadm.">
+<meta property="og:url" content="https://lodia.io/">
+<meta property="og:image" content="https://lodia.io/lodia-social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="The Lodia logo, a blue sail, beside the word Lodia.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="lodia-icon-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Lodia","url":"https://lodia.io/"}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="/" class="brand"><img src="lodia-logo-horizontal-on-dark.svg" alt="Lodia" height="30"></a>
+    <nav>
+      <a href="https://docs.lodia.io/getting-started/">Get started</a>
+      <a href="https://docs.lodia.io/">Docs</a>
+      <a href="https://docs.lodia.io/roadmap/">Roadmap</a>
+      <a href="https://github.com/lodia-io/lodia" class="gh">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="hero">
+  <h1>Hosted Kubernetes control planes</h1>
+  <div>
+      <p class="lead">Lodia runs every cluster's control plane as pods on one management cluster. Nodes join from anywhere with <code>kubeadm</code>. Minor upgrades are rehearsed first, and a lost link evicts nothing.</p>
+      <div class="cta">
+        <a class="button primary" href="https://docs.lodia.io/getting-started/">Quick start</a>
+        <a class="button" href="https://github.com/lodia-io/lodia">GitHub</a>
+      </div>
+      <p class="alpha">Alpha · v0.1.0-alpha.4 · the API can change between releases <span class="nw">· <a href="https://github.com/lodia-io/lodia/releases/tag/v0.1.0-alpha.4">Release notes</a></span></p>
+  </div>
+  <div class="stats">
+    <a href="https://github.com/lodia-io/lodia/blob/main/test/e2e/README.md#gate-g1-a-minor-upgrade"><strong>0</strong><b>failed requests in an upgrade</b></a>
+    <a href="https://github.com/lodia-io/lodia/blob/main/test/e2e/README.md#nightly-gate-g4-nodes-cut-off-from-the-gateway"><strong>0</strong><b>evictions when the link drops</b></a>
+    <a href="https://docs.lodia.io/operations/#capacity"><strong>~400 MiB</strong><b>per idle control plane</b></a>
+    <a href="https://docs.lodia.io/operations/#scale"><strong>1,000</strong><b>control planes per operator</b></a>
+  </div>
+  <p class="stats-note">Each number links to the test that measures it, on every pull request or every night; the 1,000 is a synthetic fleet.</p>
+</section>
+
+<section class="block">
+  <h2>What every cluster gets</h2>
+  <!-- the icons are Lucide's, https://lucide.dev, ISC License -->
+  <div class="gets">
+    <a href="https://docs.lodia.io/decisions/dedicated-etcd-by-default/"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg><h3>An etcd of its own</h3><p>One per control plane, in the tenant's namespace.</p></a>
+    <a href="https://github.com/lodia-io/lodia/blob/main/test/e2e/README.md#nightly-conformance-and-the-idle-control-plane"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v7.5"/><path d="m19 5-5.23 5.23"/><path d="M22 12h-7.5"/><path d="m19 19-5.23-5.23"/><path d="M12 14.5V22"/><path d="M10.23 13.77 5 19"/><path d="M9.5 12H2"/><path d="M10.23 10.23 5 5"/><circle cx="12" cy="12" r="2.5"/></svg><h3>Upstream Kubernetes</h3><p>Unmodified images, and the conformance suite every night.</p></a>
+    <a href="https://docs.lodia.io/decisions/nodes-join-with-kubeadm/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><h3>Nodes from anywhere</h3><p>Edge, data centre or cloud. They join with plain kubeadm.</p></a>
+    <a href="https://docs.lodia.io/decisions/rehearse-a-minor-step/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 15 2 2 4-4"/><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><h3>Rehearsed upgrades</h3><p>Every minor step is tried on a copy before anything rolls.</p></a>
+    <a href="https://docs.lodia.io/decisions/controller-manager-hold/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m19 5 3-3"/><path d="m2 22 3-3"/><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6-2.3 2.3a2.4 2.4 0 0 0 0 3.4Z"/><path d="M7.5 13.5 10 11"/><path d="M10.5 16.5 13 14"/><path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z"/></svg><h3>No false evictions</h3><p>When the link to the nodes drops, their pods keep running.</p></a>
+    <a href="https://docs.lodia.io/decisions/restore-replaces-the-source/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><h3>Backups that restore</h3><p>Sealed copies in your bucket. A new cluster starts from one.</p></a>
+  </div>
+  <p class="note">Each links to how it works.</p>
+</section>
+
+<section class="block">
+  <h2>A cluster is one object</h2>
+  <div class="one">
+    <div class="part">
+      <h3>You write</h3>
+      <pre><i>apiVersion</i><u>:</u> lodia.io/v1alpha1
+<i>kind</i><u>:</u> ControlPlane
+<i>metadata</i><u>:</u>
+  <i>name</i><u>:</u> demo
+<i>spec</i><u>:</u>
+  <i>version</i><u>:</u> v1.37.4
+  <i>endpoint</i><u>:</u>
+    <i>nodePort</i><u>:</u> <u>{</u><u>}</u>
+  <i>networking</i><u>:</u>
+    <i>podCIDRs</i><u>:</u> <u>[</u>10.244.0.0/16<u>]</u>
+    <i>serviceCIDRs</i><u>:</u> <u>[</u>10.96.0.0/16<u>]</u></pre>
+    </div>
+    <div class="sail"><img src="lodia-icon-small.svg" width="26" height="26" alt=""></div>
+    <div class="part">
+      <h3>Lodia runs</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>kube-apiserver<span>Running</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>kube-controller-manager<span>Running</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>kube-scheduler<span>Running</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>etcd<span>Running</span></li>
+      </ul>
+    </div>
+  </div>
+  <a class="button primary" href="https://docs.lodia.io/getting-started/">Quick start</a>
+</section>
+
+<section class="block">
+  <h2>Before you try it</h2>
+  <div class="asks">
+    <details name="ask"><summary>Is it ready for production?</summary><p>Not yet. Lodia is alpha, and the API can change between releases. The <a href="https://docs.lodia.io/roadmap/">roadmap</a> says what comes next.</p></details>
+    <details name="ask"><summary>Is there a paid edition?</summary><p>No. Every feature is open source under the <a href="https://github.com/lodia-io/lodia/blob/main/LICENSE">Apache License 2.0</a>, and <a href="https://docs.lodia.io/#verifying-a-release">releases are signed</a>.</p></details>
+    <details name="ask"><summary>What does the management cluster need?</summary><p>Kubernetes 1.35 or newer, a StorageClass, NetworkPolicies enforced both ways, and Secrets encrypted at rest. <a href="https://docs.lodia.io/#installation">Installation</a> has the details.</p></details>
+    <details name="ask"><summary>How are tenants kept apart?</summary><p>Each control plane runs in its tenant's namespace, with an etcd and keys of its own. NetworkPolicies <a href="https://docs.lodia.io/decisions/control-plane-pods-locked-down/">name what every pod may reach</a>.</p></details>
+    <details name="ask"><summary>Does it work with Cluster API?</summary><p>Yes, through <a href="https://github.com/lodia-io/cluster-api-provider-lodia">cluster-api-provider-lodia</a>. Workers join with Cluster API's kubeadm bootstrap provider.</p></details>
+    <details name="ask"><summary>How is it different from other hosted control planes?</summary><p><a href="https://docs.lodia.io/analysis/">What came before</a> goes through the projects Lodia learned from, and says what it does about what it found.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <img src="lodia-logo-horizontal-on-dark.svg" alt="Lodia" height="26">
+      <p>Hosted Kubernetes control planes.</p>
+    </div>
+    <nav aria-label="Project">
+      <h3>Project</h3>
+      <a href="https://docs.lodia.io/">Docs</a>
+      <a href="https://docs.lodia.io/getting-started/">Get started</a>
+      <a href="https://docs.lodia.io/roadmap/">Roadmap</a>
+      <a href="https://github.com/lodia-io/lodia/releases">Releases</a>
+    </nav>
+    <nav aria-label="Community">
+      <h3>Community</h3>
+      <a href="https://github.com/lodia-io/lodia">GitHub</a>
+      <a href="https://github.com/lodia-io/lodia/blob/main/CONTRIBUTING.md">Contributing</a>
+      <a href="https://github.com/lodia-io/lodia/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
+      <a href="https://github.com/lodia-io/lodia/blob/main/MAINTAINERS.md">Maintainers</a>
+    </nav>
+    <nav aria-label="Trust">
+      <h3>Trust</h3>
+      <a href="https://github.com/lodia-io/lodia/blob/main/SECURITY.md">Security policy</a>
+      <a href="https://github.com/lodia-io/lodia/blob/main/GOVERNANCE.md">Governance</a>
+      <a href="https://docs.lodia.io/#verifying-a-release">Verify a release</a>
+      <a href="https://github.com/lodia-io/lodia/blob/main/LICENSE">License</a>
+    </nav>
+  </div>
+  <div class="wrap base"><span>Apache License 2.0</span><span>Made by Segla</span></div>
+</footer>
+</body>
+</html>
