@@ -129,6 +129,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: .9re
 .foot nav a { display: block; width: fit-content; margin-bottom: 8px; transition: color .15s; }
 .foot nav a:hover { color: #fff; }
 .base { display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 40px; font-size: .82rem; color: var(--dim); }
+.base a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .25); text-underline-offset: 4px; transition: color .15s; }
+.base a:hover { color: var(--ink); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
