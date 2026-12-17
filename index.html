@@ -106,7 +106,7 @@
     <details name="ask"><summary>What does the management cluster need?</summary><p>Kubernetes 1.35 or newer, a StorageClass, NetworkPolicies enforced both ways, and Secrets encrypted at rest. <a href="https://docs.lodia.io/install/">Installation</a> has the details.</p></details>
     <details name="ask"><summary>How are tenants kept apart?</summary><p>Each control plane runs in its tenant's namespace, with an etcd and keys of its own. NetworkPolicies <a href="https://docs.lodia.io/concepts/security/">name what every pod may reach</a>.</p></details>
     <details name="ask"><summary>Does it work with Cluster API?</summary><p>Yes, through <a href="https://github.com/lodia-io/cluster-api-provider-lodia">cluster-api-provider-lodia</a>. Workers join with Cluster API's kubeadm bootstrap provider.</p></details>
-    <details name="ask"><summary>How is it different from other hosted control planes?</summary><p><a href="https://docs.lodia.io/analysis/">What came before</a> goes through the projects Lodia learned from, and says what it does about what it found.</p></details>
+    <details name="ask"><summary>How is it different from other hosted control planes?</summary><p>Every cluster gets upstream Kubernetes and an etcd of its own, while Kamaji can keep many clusters in one datastore, HyperShift runs OpenShift and k0smotron runs k0s. Lodia also rehearses minor upgrades on a copy, and a cut-off cluster of two or more nodes keeps its pods. <a href="https://docs.lodia.io/analysis/">Lodia and other hosted control planes</a> puts them side by side.</p></details>
   </div>
 </section>
 </main>
